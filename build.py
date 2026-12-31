@@ -142,6 +142,10 @@ def a_naija():
     s += line("M330 262 q16 -14 30 0 M462 256 q14 14 28 4", "#2f8a3e", 9) + path("M246 325 H554 Q548 445 400 450 Q252 445 246 325Z", "#ffd36a")
     return "#1f7f4e", s + line("M285 372 L320 402 L355 372 L390 402 L425 372 L460 402 L495 372", "#c4561d", 9)
 ART = dict(zip([p[0] for p in P], [a_flutter, a_shrine, a_tele, a_pay, a_vegan, a_strapt, a_sound, a_fin, a_naija]))
+# Projects shown on the site; add a slug here to bring one back.
+SHOW = ["flutter", "st-nicholas", "vegan-kind", "strapt"]
+P = [p for p in P if p[0] in SHOW]
+ART = {k: v for k, v in ART.items() if k in SHOW}
 
 # ---------- photos ----------
 # slug: tile, banner images, gallery (file, caption, width, height), credit. Projects not listed use the artwork.
