@@ -57,6 +57,24 @@ P = [
  ("naija-food", "Naija Food Finder", "Find Nigerian restaurants and African shops across the UK.",
   ["A Flutter app for discovering places to eat and shop.", "Continuous integration on every change."],
   {"Role": "Personal project", "Built with": "Flutter, Dart, CI", "See it": f'<a href="{GH}/naija-food-finder-uk">Code on GitHub</a>'}),
+ ("sentry", "Sentry", "A fix merged into Sentry’s Dart and Flutter SDK, which apps use to report crashes and slow code.",
+  ["Error reports now give a trace status of “ok” by default, instead of leaving it out.",
+   "Kept any status a developer sets themselves, so real failures still show as failures.",
+   "Added tests for both cases. The fix shipped in version 10.0.0 of the SDK.",
+   '<a href="https://github.com/getsentry/sentry-dart/pull/4035">#4035</a>: Set default trace context status to ok'],
+  {"Role": "Open-source contributor", "When": "September 2026", "Built with": "Dart", "See it": '<a href="https://github.com/getsentry/sentry-dart/pull/4035">Verify on GitHub</a>'}),
+ ("giveaway", "Giveaway API", "A neighbourhood giveaway service: post things you don’t need, and neighbours claim them.",
+  ["Solved the hard part: when two people claim the same sofa at the same moment, exactly one wins and the other is told no.",
+   "Proved it with a test that fires two claims at once, and runs on every push against a real Postgres database.",
+   "Built sign-up and login with signed tokens, and kept each poster’s contact details hidden until their item is claimed.",
+   "Deployed it on AWS with a private database. It runs for demos rather than all the time, to keep costs down."],
+  {"Role": "Personal project", "When": "2026, in progress", "Built with": "Java, Spring Boot, PostgreSQL, Docker, AWS", "See it": f'<a href="{GH}/giveaway">Code on GitHub</a>'}),
+ ("msc", "MSc Computer Science", "University of Hertfordshire, with a research project on teaching a small AI model chemistry.",
+  ["Fine-tuned Microsoft’s Phi-4-mini to predict how molecules behave, training only about 0.1% of the model.",
+   "Tested it on three public datasets: crossing the blood-brain barrier, blocking the BACE-1 enzyme, and dissolving in water.",
+   "Compared it with a classic random forest model. The tuned model came out slightly ahead on the first, and the random forest stayed ahead on the other two.",
+   "Built a demo where anyone can enter a molecule and get a prediction."],
+  {"Where": "University of Hertfordshire, UK", "When": "2024 – 2025", "Built with": "Python, PyTorch, LoRA and QLoRA, RDKit", "See it": f'<a href="https://huggingface.co/spaces/Gbolahan507/chemistry-peft-fyp-demo">Try the demo</a><br><a href="{GH}/chemistry-peft-fyp">Code on GitHub</a>'}),
 ]
 
 # ---------- original artwork ----------
@@ -141,10 +159,42 @@ def a_naija():
     s += "".join(circ(x, y, 9, "#ffc05a") for x, y in [(310, 285), (345, 262), (385, 290), (420, 250), (455, 292), (495, 278), (360, 312), (430, 315)])
     s += line("M330 262 q16 -14 30 0 M462 256 q14 14 28 4", "#2f8a3e", 9) + path("M246 325 H554 Q548 445 400 450 Q252 445 246 325Z", "#ffd36a")
     return "#1f7f4e", s + line("M285 372 L320 402 L355 372 L390 402 L425 372 L460 402 L495 372", "#c4561d", 9)
-ART = dict(zip([p[0] for p in P], [a_flutter, a_shrine, a_tele, a_pay, a_vegan, a_strapt, a_sound, a_fin, a_naija]))
-# Projects shown on the site; add a slug here to bring one back.
-SHOW = ["flutter", "st-nicholas", "vegan-kind", "strapt"]
-P = [p for p in P if p[0] in SHOW]
+def a_sentry():
+    s = "".join(circ(400, 400, r, "#fff", f'opacity="{o}"') for r, o in [(520, .04), (390, .06)])
+    s += rect(92, 172, 640, 480, "#120a24", 34, 'opacity=".45"') + rect(80, 152, 640, 480, "#fbf9ff", 34) + path("M80 224 V186 Q80 152 114 152 H686 Q720 152 720 186 V224Z", "#e4dcf7")
+    s += "".join(circ(122+i*34, 188, 10, c) for i, c in enumerate(["#f2637e", "#ffc24d", "#3ccf91"]))
+    # a trace: one bar per piece of work
+    for i, (x, w, c) in enumerate([(120, 550, "#6a4fc4"), (150, 250, "#e1567c"), (190, 170, "#f6a04d"), (410, 220, "#3ab8c9"), (450, 130, "#8d74e0")]):
+        s += line(f"M120 {278+i*66} H680", "#eee8fa", 2) + rect(x, 262+i*66, w, 32, c, 10)
+    s += circ(634, 626, 92, "#120a24", 'opacity=".35"') + circ(626, 612, 92, "#2fbf83") + line("M584 614 L614 646 L672 580", "#fff", 18)
+    return "#35215c", s
+def a_give():
+    s = rect(-2400, 600, 5600, 200, "#e9b48f") + circ(400, 360, 290, "#fff", 'opacity=".22"')
+    # sofa
+    s += '<ellipse cx="400" cy="668" rx="300" ry="20" fill="#7d3b2a" opacity=".3"/>' + rect(178, 610, 26, 52, "#6b3524", 6) + rect(596, 610, 26, 52, "#6b3524", 6)
+    s += rect(170, 330, 460, 240, "#1f7a78", 54) + rect(196, 452, 206, 110, "#2f9c98", 26) + rect(400, 452, 206, 110, "#2f9c98", 26) + rect(140, 540, 520, 84, "#18625f", 26)
+    s += rect(108, 420, 100, 204, "#258a87", 46) + rect(592, 420, 100, 204, "#258a87", 46)
+    # ribbon
+    s += rect(374, 330, 52, 294, "#ffd15c") + path("M400 330 C330 230 235 250 262 306 C280 342 350 338 400 330Z", "#ffd15c") + path("M400 330 C470 230 565 250 538 306 C520 342 450 338 400 330Z", "#ffd15c") + circ(400, 326, 30, "#efb52e")
+    # two claims, one winner
+    for x, c, d in [(170, "#2fae6b", "M140 190 L162 214 L204 166"), (630, "#d9455f", "M606 166 L654 214 M654 166 L606 214")]:
+        s += path(f"M{x-28} 240 L{x+(26 if x < 400 else -26)} 296 L{x+28} 240Z", "#fff") + circ(x, 190, 72, "#fff") + circ(x, 190, 56, c) + line(d, "#fff", 13)
+    return "#f7936f", s
+def a_msc():
+    A = {"a": (400, 330), "b": (513, 395), "c": (513, 525), "d": (400, 590), "e": (287, 525), "f": (287, 395), "g": (640, 330), "h": (160, 590), "i": (640, 610)}
+    s = circ(400, 440, 320, "#fff", 'opacity=".06"') + circ(400, 440, 230, "#fff", 'opacity=".07"')
+    for p, q in ["ab", "bc", "cd", "de", "ef", "fa", "bg", "eh", "ci"]: s += line(f"M{A[p][0]} {A[p][1]} L{A[q][0]} {A[q][1]}", "#d9c8f2", 16)
+    s += line("M400 366 L482 413 M482 508 L400 555 M318 508 V413", "#d9c8f2", 8)
+    for k, (x, y) in A.items():
+        c = {"g": "#ff7d8c", "h": "#55d6be", "i": "#ffd15c"}.get(k, "#fff"); s += circ(x, y, 42 if k in "ghi" else 30, c)
+    # mortarboard
+    s += path("M300 210 V282 Q400 338 500 282 V210Z", "#120a2e") + path("M400 92 L620 186 L400 280 L180 186Z", "#23154d") + path("M400 92 L620 186 L400 280 L180 186Z", "none", 'stroke="#8f6fd6" stroke-width="5" stroke-linejoin="round"')
+    s += line("M400 186 L572 214 V296", "#ffd15c", 7) + circ(400, 186, 11, "#ffd15c") + path("M558 292 H586 L594 350 H550Z", "#ffd15c")
+    return "#5b2a86", s
+ART = dict(zip([p[0] for p in P], [a_flutter, a_shrine, a_tele, a_pay, a_vegan, a_strapt, a_sound, a_fin, a_naija, a_sentry, a_give, a_msc]))
+# Projects shown on the site, in this order; add a slug here to bring one back.
+SHOW = ["flutter", "sentry", "st-nicholas", "vegan-kind", "strapt", "giveaway", "msc"]
+P = [p for k in SHOW for p in P if p[0] == k]
 ART = {k: v for k, v in ART.items() if k in SHOW}
 
 # ---------- photos ----------
@@ -226,7 +276,7 @@ STACK = [("Core", "Flutter (iOS, Android, Web), Dart, platform channels and nati
 def rows(x): return "".join(f"<h3>{a}</h3><p>{b}</p>" for a, b in x)
 page("about.html", "About, Gbolahan Hameed", "Flutter engineer based in Luton, UK. Nearly five years shipping to the App Store and Google Play.", "light", "About", f'''<div class="intro"><div><p>Flutter Engineer, Flutter Framework Contributor</p><h1>Gbolahan Hameed</h1></div><img src="portrait.jpg" alt="Portrait of Gbolahan Hameed" width="560" height="560"></div>
 <div class="about">
-<p>I build production mobile apps in Flutter and Dart, and I work on the framework itself: <a href="{PRS}">four of my pull requests</a> are merged into flutter/flutter.</p>
+<p>I build production mobile apps in Flutter and Dart, and I work on the framework itself: <a href="{PRS}">four of my pull requests</a> are merged into flutter/flutter, and <a href="https://github.com/getsentry/sentry-dart/pull/4035">one</a> into Sentry’s Dart and Flutter SDK.</p>
 <p>I have spent nearly five years shipping to the App Store and Google Play, across telemedicine, payments and marketplace products. I am often the only mobile engineer, taking apps from architecture through to release.</p>
 <p>I’m available now for Flutter, mobile and cross-platform roles in London and the South East, permanent or contract. I’m also open to relocating to Greater Manchester for the right role.</p>
 <section><h2>Experience</h2>{rows(JOBS)}</section>
