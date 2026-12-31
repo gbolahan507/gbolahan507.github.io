@@ -47,8 +47,9 @@ P = [
    "Integrated REST APIs and third-party SDKs."],
   {"Role": "Mobile Developer", "When": "2021 – 2022", "Built with": "Flutter, Flutter Web, REST"}),
  ("soundscape", "Soundscape", "Audio-first navigation for blind and low-vision people.",
-  ["Developed features in native Kotlin: destination search, saved markers and real-time 3D-audio callouts for junctions and points of interest.",
-   "Worked on offline map support, so navigation continues without mobile signal.",
+  ["The app uses 3D audio to call out junctions and nearby places as people walk.",
+   '<a href="https://github.com/Scottish-Tech-Army/Soundscape-Android/commit/24653832">Added the “Update offline map” button</a>, so people can refresh the maps they rely on without mobile signal.',
+   '<a href="https://github.com/Scottish-Tech-Army/Soundscape-Android/pull/912">Proposed a Search button in the search bar</a>, now in review with the team.',
    "Worked to shared code-review standards on software where small defects have real-world consequences."],
   {"Team": "Scottish Tech Army", "Role": "Android Engineer (Volunteer)", "When": "2026 – present", "Built with": "Kotlin, Android", "See it": '<a href="https://github.com/Scottish-Tech-Army/Soundscape-Android">Project on GitHub</a>'}),
  ("fintech", "FinTech Super App", "A multi-currency wallet, investment tracker and expense analytics in one app.",
@@ -193,7 +194,7 @@ def a_msc():
     return "#5b2a86", s
 ART = dict(zip([p[0] for p in P], [a_flutter, a_shrine, a_tele, a_pay, a_vegan, a_strapt, a_sound, a_fin, a_naija, a_sentry, a_give, a_msc]))
 # Projects shown on the site, in this order; add a slug here to bring one back.
-SHOW = ["flutter", "sentry", "st-nicholas", "vegan-kind", "strapt", "giveaway", "msc"]
+SHOW = ["flutter", "sentry", "soundscape", "st-nicholas", "vegan-kind", "strapt", "giveaway", "msc"]
 P = [p for k in SHOW for p in P if p[0] == k]
 ART = {k: v for k, v in ART.items() if k in SHOW}
 
