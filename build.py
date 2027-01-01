@@ -304,10 +304,8 @@ WORK = [("Mobile", "iOS and Android apps in Flutter, from the first screen to Ap
  ("Cloud", "Firebase, Docker, and AWS, with automated testing and release pipelines. I set up CI/CD so deploys are repeatable rather than manual."),
  ("Open source", f'Contributions to the <a href="{PRS}">Flutter framework</a>, Flutter’s <a href="https://github.com/flutter/packages/pull/12967">official packages</a>, and <a href="https://github.com/getsentry/sentry-dart/pull/4035">Sentry’s Dart and Flutter SDK</a>.')]
 def rows(x): return "".join(f"<h3>{a}</h3><p>{b}</p>" for a, b in x)
-page("about.html", "About, Hameed Habeeblahi", "Mobile and backend software engineer based in Luton, UK, building Flutter apps and Java (Spring Boot) services.", "light", "About", f'''<div class="intro"><div><p>Mobile and Backend Software Engineer</p><h1>Hameed Habeeblahi</h1></div><img src="portrait.jpg" alt="Portrait of Hameed Habeeblahi" width="560" height="560"></div>
-<div class="about"><div>
-<p>About</p>
-<h2>I’m a Mobile and Backend Software Engineer who builds high-quality applications across mobile and web platforms.</h2>
+page("about.html", "About, Hameed Habeeblahi", "Mobile and backend software engineer based in Luton, UK, building Flutter apps and Java (Spring Boot) services.", "light", "About", f'''<div class="about"><img src="portrait.jpg" alt="Portrait of Hameed Habeeblahi" width="560" height="560"><div>
+<h1>I’m a Mobile and Backend Software Engineer who builds high-quality applications across mobile and web platforms.</h1>
 <p>I have hands-on experience creating cross-platform mobile apps in <strong>Flutter</strong> as well as production web applications using <strong>Next.js</strong>, <strong>React</strong>, and <strong>Java Spring Boot</strong>.</p>
 <p>I focus on clean architecture, performance, and writing maintainable code. I also contribute to open-source projects in the Flutter ecosystem and enjoy collaborating with teams to deliver polished, end-to-end solutions.</p>
 <p>I hold an <a href="work/msc.html">MSc in Computer Science</a> (Distinction) from the University of Hertfordshire. I’m based in Luton, 25 minutes from London by train, and available now for permanent roles. Happy to relocate to Greater Manchester for the right team.</p>
