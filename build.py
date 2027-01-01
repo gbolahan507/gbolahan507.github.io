@@ -279,7 +279,7 @@ def rows(x): return "".join(f"<h3>{a}</h3><p>{b}</p>" for a, b in x)
 page("about.html", "About, Gbolahan Hameed", "Mobile and backend software engineer based in Luton, UK, building Flutter apps and Java (Spring Boot) services.", "light", "About", f'''<div class="intro"><div><p>Mobile and Backend Software Engineer</p><h1>Gbolahan Hameed</h1></div><img src="portrait.jpg" alt="Portrait of Gbolahan Hameed" width="560" height="560"></div>
 <div class="about">
 <h2>I’m a mobile and backend software engineer building Flutter apps and Java (Spring Boot) services.</h2>
-<p>I have 4 years of experience, and I own features from API design to app store release. I have shipped apps across telemedicine, payments and marketplace products, often as the only mobile engineer.</p>
+<p>I have 5 years of experience, and I own features from API design to app store release. I have shipped apps across telemedicine, payments and marketplace products, often as the only mobile engineer.</p>
 <p>I’m also an active contributor to Flutter: <a href="{PRS}">four of my pull requests</a> are merged into the framework, and <a href="https://github.com/getsentry/sentry-dart/pull/4035">one</a> into Sentry’s Dart and Flutter SDK.</p>
 <p>I live in Luton, 25 minutes from London by train, and I’m available now for permanent or contract roles. I’m also open to relocating to Greater Manchester for the right role.</p>
 <section><p>My work generally falls into these areas:</p>{rows(WORK)}</section>
