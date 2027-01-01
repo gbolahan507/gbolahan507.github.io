@@ -302,17 +302,16 @@ WORK = [("Mobile", "iOS and Android apps in Flutter, from the first screen to Ap
  ("Web", "Customer-facing websites and admin dashboards in Flutter Web, and web apps in Next.js where that’s the better fit."),
  ("Kiosks", "Touch-screen applications for public spaces, including donation kiosks and vending machines. These are built for reliability in the field: unattended operation, connection monitoring, and physical hardware integration."),
  ("Cloud", "Firebase, Docker, and AWS, with automated testing and release pipelines. I set up CI/CD so deploys are repeatable rather than manual."),
- ("Open source", "Contributions to the Flutter framework, Flutter’s official packages, and Sentry’s Dart and Flutter SDK.")]
+ ("Open source", f'Contributions to the <a href="{PRS}">Flutter framework</a>, Flutter’s <a href="https://github.com/flutter/packages/pull/12967">official packages</a>, and <a href="https://github.com/getsentry/sentry-dart/pull/4035">Sentry’s Dart and Flutter SDK</a>.')]
 def rows(x): return "".join(f"<h3>{a}</h3><p>{b}</p>" for a, b in x)
 page("about.html", "About, Hameed Habeeblahi", "Mobile and backend software engineer based in Luton, UK, building Flutter apps and Java (Spring Boot) services.", "light", "About", f'''<div class="intro"><div><p>Mobile and Backend Software Engineer</p><h1>Hameed Habeeblahi</h1></div><img src="portrait.jpg" alt="Portrait of Hameed Habeeblahi" width="560" height="560"></div>
 <div class="about"><div>
 <p>About</p>
-<h2>I build software that ships: mobile, web, and backend.</h2>
-<p>I’ve been doing this for five years now, and I’ve worked across fintech, marketplaces, and plenty of other things besides. A lot of that time I’ve been the only mobile engineer on the team, which meant owning the whole thing: API design, the Flutter apps for iOS and Android, and getting them through the App Store and Google Play. I also build web apps in Next.js (<a href="work/co-splay.html" style="white-space:nowrap">Co-Splay</a> is one of them) and backend services in Java with Spring Boot. Whatever the product needs, I’ll own it from first commit to live users.</p>
-<p>I don’t just use Flutter. I help improve it. <a href="{PRS}">Four of my changes</a> are in the Flutter framework itself, <a href="https://github.com/flutter/packages/pull/12967">one</a> is in Flutter’s official packages, and <a href="https://github.com/getsentry/sentry-dart/pull/4035">one</a> is in Sentry’s Dart and Flutter SDK. I genuinely enjoy open source; it’s how I make the tools everyone else relies on a bit better.</p>
-<p><a href="work/msc.html">MSc in Computer Science</a> (Distinction), University of Hertfordshire.</p>
-<p>I’m based in Luton, 25 minutes from London by train. Available now for permanent roles, and happy to relocate to Greater Manchester for the right team.</p>
-<p>At the end of the day, I care about one thing: shipping things that work, at the scale they need to work.</p></div>
+<h2>I’m a Mobile and Backend Software Engineer who builds high-quality applications across mobile and web platforms.</h2>
+<p>I have hands-on experience creating cross-platform mobile apps in <strong>Flutter</strong> as well as production web applications using <strong>Next.js</strong>, <strong>React</strong>, and <strong>Java Spring Boot</strong>.</p>
+<p>I focus on clean architecture, performance, and writing maintainable code. I also contribute to open-source projects in the Flutter ecosystem and enjoy collaborating with teams to deliver polished, end-to-end solutions.</p>
+<p>I hold an <a href="work/msc.html">MSc in Computer Science</a> (Distinction) from the University of Hertfordshire. I’m based in Luton, 25 minutes from London by train, and available now for permanent roles. Happy to relocate to Greater Manchester for the right team.</p>
+<p>Always open to new opportunities and interesting projects.</p></div>
 <section><p>My work falls into six areas:</p>{rows(WORK)}</section>
 </div>''')
 print("built", len(P) + 2, "pages")
