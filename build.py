@@ -76,6 +76,12 @@ P = [
    "Compared it with a classic random forest model. The tuned model came out slightly ahead on the first, and the random forest stayed ahead on the other two.",
    "Built a demo where anyone can enter a molecule and get a prediction."],
   {"Where": "University of Hertfordshire, UK", "Built with": "Python, PyTorch, LoRA and QLoRA, RDKit", "See it": f'<a href="https://huggingface.co/spaces/Gbolahan507/chemistry-peft-fyp-demo">Try the demo</a><br><a href="{GH}/chemistry-peft-fyp">Code on GitHub</a>'}),
+ ("co-splay", "Co-Splay", "A social platform where cosplayers share photos and reels, and fans support them with subscriptions and tips.",
+  ["Built fan-facing pages from Figma designs, including creator profiles, the home feed and search.",
+   "Built video reels with swipe navigation and autoplay, on phones and desktop.",
+   "Built the vault, where fans browse, filter and open the photos and videos they have bought.",
+   "Improved subscriptions and tips, so payments are clearer and update straight away."],
+  {"Team": "Above Design", "Role": "Full-Stack Developer", "When": "November 2025 – May 2026", "Built with": "Next.js, React, TypeScript, AWS", "See it": '<a href="https://co-splay.com/">Visit co-splay.com</a>'}),
 ]
 
 # ---------- original artwork ----------
@@ -192,15 +198,33 @@ def a_msc():
     s += path("M300 210 V282 Q400 338 500 282 V210Z", "#120a2e") + path("M400 92 L620 186 L400 280 L180 186Z", "#23154d") + path("M400 92 L620 186 L400 280 L180 186Z", "none", 'stroke="#8f6fd6" stroke-width="5" stroke-linejoin="round"')
     s += line("M400 186 L572 214 V296", "#ffd15c", 7) + circ(400, 186, 11, "#ffd15c") + path("M558 292 H586 L594 350 H550Z", "#ffd15c")
     return "#5b2a86", s
-ART = dict(zip([p[0] for p in P], [a_flutter, a_shrine, a_tele, a_pay, a_vegan, a_strapt, a_sound, a_fin, a_naija, a_sentry, a_give, a_msc]))
+def a_cosplay():
+    def star(x, y, k, c): return path(f"M{x} {y-k} Q{x+k*.14} {y-k*.14} {x+k} {y} Q{x+k*.14} {y+k*.14} {x} {y+k} Q{x-k*.14} {y+k*.14} {x-k} {y} Q{x-k*.14} {y-k*.14} {x} {y-k}Z", c)
+    s = "".join(path(f"M400 420 L{400+1500*math.cos(a*math.pi/12):.0f} {420+1500*math.sin(a*math.pi/12):.0f} L{400+1500*math.cos((a+1)*math.pi/12):.0f} {420+1500*math.sin((a+1)*math.pi/12):.0f}Z", "#fff", 'opacity=".09"') for a in range(0, 24, 2))
+    # two photo cards behind the mask
+    s += '<g transform="rotate(-13 250 330)">' + rect(120, 150, 270, 350, "#4a0d3c", 26, 'opacity=".25"') + rect(108, 134, 270, 350, "#fff", 26) + rect(128, 154, 230, 250, "#54d3e6", 14) + rect(128, 424, 130, 18, "#d7cfe6", 9) + "</g>"
+    s += '<g transform="rotate(13 550 330)">' + rect(434, 150, 270, 350, "#4a0d3c", 26, 'opacity=".25"') + rect(422, 134, 270, 350, "#fff", 26) + rect(442, 154, 230, 250, "#ffcf4d", 14) + rect(442, 424, 130, 18, "#d7cfe6", 9) + "</g>"
+    # hero mask
+    s += path("M150 400 Q150 340 220 350 Q320 362 400 400 Q480 362 580 350 Q650 340 650 400 C650 540 590 620 500 610 C445 604 430 560 400 560 C370 560 355 604 300 610 C210 620 150 540 150 400Z", "#4a0d3c", 'opacity=".35" transform="translate(10 16)"')
+    s += path("M150 400 Q150 340 220 350 Q320 362 400 400 Q480 362 580 350 Q650 340 650 400 C650 540 590 620 500 610 C445 604 430 560 400 560 C370 560 355 604 300 610 C210 620 150 540 150 400Z", "#3a1766")
+    s += path("M215 470 Q285 425 350 490 Q285 535 215 470Z", "#fff") + path("M585 470 Q515 425 450 490 Q515 535 585 470Z", "#fff") + path("M400 400 L424 452 L400 504 L376 452Z", "#ffcf4d")
+    # a like
+    s += circ(622, 640, 74, "#4a0d3c", 'opacity=".3"') + circ(614, 628, 74, "#fff") + path("M614 668 C560 630 566 590 592 590 Q608 590 614 606 Q620 590 636 590 C662 590 668 630 614 668Z", "#ef3f73")
+    return "#e8447f", s + star(150, 640, 46, "#ffcf4d") + star(215, 712, 24, "#fff") + star(400, 90, 34, "#fff")
+ART = dict(zip([p[0] for p in P], [a_flutter, a_shrine, a_tele, a_pay, a_vegan, a_strapt, a_sound, a_fin, a_naija, a_sentry, a_give, a_msc, a_cosplay]))
 # Projects shown on the site, in this order; add a slug here to bring one back.
-SHOW = ["flutter", "sentry", "soundscape", "st-nicholas", "vegan-kind", "strapt", "giveaway", "msc"]
+SHOW = ["flutter", "sentry", "soundscape", "st-nicholas", "co-splay", "vegan-kind", "strapt", "giveaway", "msc"]
 P = [p for k in SHOW for p in P if p[0] == k]
 ART = {k: v for k, v in ART.items() if k in SHOW}
 
 # ---------- photos ----------
 # slug: tile, banner images, gallery (file, caption, width, height), credit. Projects not listed use the artwork.
-PHOTOS = {"vegan-kind": {
+PHOTOS = {"co-splay": {
+  "tile": "tile.jpg",
+  "banner": [("banner.jpg", "The Co-Splay home page")],
+  "gallery": [("home.jpg", "Home page", 780, 1560), ("explore.jpg", "Explore and search", 780, 1560), ("profile.jpg", "Creator profile", 780, 1560), ("signup.jpg", "Sign-up", 780, 1560)],
+  "credit": '<a href="https://co-splay.com/">Co-Splay</a> as it looks in January 2027. I worked on it with the Above Design team.'},
+ "vegan-kind": {
   "tile": "tile.jpg",
   "banner": [("banner.jpg", "Jars of oats, lentils and seeds")],
   "gallery": [("home.jpg", "Kiuki website: home", 780, 1386), ("category.jpg", "Kiuki website: departments", 780, 1386), ("best.jpg", "Kiuki website: best sellers", 780, 1386), ("product.jpg", "Kiuki website: product", 780, 1386)],
@@ -272,7 +296,7 @@ for i, (s, t, lede, pts, facts) in enumerate(P):
 
 WORK = [("Mobile", "iOS and Android apps in Flutter, from the first screen to the App Store and Google Play. I also work in native Android with Kotlin."),
  ("Backend", "Java and Spring Boot services with PostgreSQL, including login, security and the APIs that apps rely on."),
- ("Web", "Customer websites and admin dashboards in Flutter Web."),
+ ("Web", "Customer websites, admin dashboards and social platforms in Next.js, React and Flutter Web."),
  ("Kiosks", "Touch-screen apps for public places, including donation kiosks and vending machines."),
  ("Cloud", "Firebase, Docker and AWS, with automated testing and releases.")]
 def rows(x): return "".join(f"<h3>{a}</h3><p>{b}</p>" for a, b in x)
