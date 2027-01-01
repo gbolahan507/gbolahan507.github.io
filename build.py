@@ -246,11 +246,11 @@ def page(path, title, desc, theme, current, main, up=""):
 </head>
 <body class="{theme}">
 <a class="skip" href="#main">Skip to content</a>
-<header><nav aria-label="Main">{nav("index.html", "Work")}{nav("about.html", "About")}</nav><a class="name" href="{up}index.html">Gbolahan Hameed</a></header>
+<header><nav aria-label="Main">{nav("index.html", "Work")}{nav("about.html", "About")}</nav><a class="name" href="{up}index.html">Hameed Habeeblahi</a></header>
 <main id="main">
 {main}
 </main>
-<footer><div><p><a href="mailto:{MAIL}">{MAIL}</a></p><p><a href="{up}cv.pdf">CV (PDF)</a></p></div><div class="r"><p><a href="{LI}">LinkedIn</a></p><p><a href="{GH}">GitHub</a></p><p>© 2027 Gbolahan Hameed</p></div></footer>
+<footer><div><p><a href="mailto:{MAIL}">{MAIL}</a></p><p><a href="{up}cv.pdf">CV (PDF)</a></p></div><div class="r"><p><a href="{LI}">LinkedIn</a></p><p><a href="{GH}">GitHub</a></p><p>© 2027 Hameed Habeeblahi</p></div></footer>
 </body>
 </html>
 ''')
@@ -260,13 +260,13 @@ for slug, fn in ART.items():
     (ROOT/f"art/{slug}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">{rect(-2400, 0, 5600, 800, bg)}{body}</svg>')
 
 tiles = "\n".join(f'<li><a href="work/{s}.html"><div class="pic"><img src="{tile(s)}" alt="" width="800" height="800"></div><h2>{escape(t)}</h2></a></li>' for s, t, *_ in P)
-page("index.html", "Gbolahan Hameed, Flutter Engineer", "Flutter engineer and Flutter framework contributor. Selected mobile work.", "dark", "Work", f'<h1 class="skip">Selected work by Gbolahan Hameed, Flutter engineer</h1>\n<ul class="grid">\n{tiles}\n</ul>')
+page("index.html", "Hameed Habeeblahi, Flutter Engineer", "Flutter engineer and Flutter framework contributor. Selected mobile work.", "dark", "Work", f'<h1 class="skip">Selected work by Hameed Habeeblahi, Flutter engineer</h1>\n<ul class="grid">\n{tiles}\n</ul>')
 
 for i, (s, t, lede, pts, facts) in enumerate(P):
     a, b = P[i-1], P[(i+1) % len(P)]
     lis = "".join(f"<li>{x}</li>" for x in pts)
     dl = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts.items())
-    page(f"work/{s}.html", f"{t}, Gbolahan Hameed", lede, "light", "Work", f'''{banner(s)}
+    page(f"work/{s}.html", f"{t}, Hameed Habeeblahi", lede, "light", "Work", f'''{banner(s)}
 <article class="case"><h1>{escape(t)}</h1><p class="lede">{lede}</p><div class="cols"><ul>{lis}</ul><dl>{dl}</dl></div></article>{gallery(s)}
 <nav class="next" aria-label="More work"><a href="{a[0]}.html">← {escape(a[1])}</a><a href="{b[0]}.html">{escape(b[1])} →</a></nav>''', "../")
 
@@ -276,7 +276,7 @@ WORK = [("Mobile", "iOS and Android apps in Flutter, from the first screen to th
  ("Kiosks", "Touch-screen apps for public places, including donation kiosks and vending machines."),
  ("Cloud", "Firebase, Docker and AWS, with automated testing and releases.")]
 def rows(x): return "".join(f"<h3>{a}</h3><p>{b}</p>" for a, b in x)
-page("about.html", "About, Gbolahan Hameed", "Mobile and backend software engineer based in Luton, UK, building Flutter apps and Java (Spring Boot) services.", "light", "About", f'''<div class="intro"><div><p>Mobile and Backend Software Engineer</p><h1>Gbolahan Hameed</h1></div><img src="portrait.jpg" alt="Portrait of Gbolahan Hameed" width="560" height="560"></div>
+page("about.html", "About, Hameed Habeeblahi", "Mobile and backend software engineer based in Luton, UK, building Flutter apps and Java (Spring Boot) services.", "light", "About", f'''<div class="intro"><div><p>Mobile and Backend Software Engineer</p><h1>Hameed Habeeblahi</h1></div><img src="portrait.jpg" alt="Portrait of Hameed Habeeblahi" width="560" height="560"></div>
 <div class="about">
 <h2>I’m a mobile and backend software engineer building Flutter apps and Java (Spring Boot) services.</h2>
 <p>I have 5 years of experience, and I own features from API design to app store release. I have shipped apps across telemedicine, payments and marketplace products, often as the only mobile engineer.</p>
