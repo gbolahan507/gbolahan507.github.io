@@ -23,7 +23,7 @@ P = [
    "Built tap-to-pay donations, so visitors can give in seconds.",
    "Built the donor list, with search by name or location.",
    "Built the companion website for visitors."],
-  {"Client": "St Nicholas Greek Orthodox Church &amp; National Shrine", "Role": "Developer, team of three", "Where": "New York, USA", "Built with": "Flutter"}),
+  {"Client": "St Nicholas Greek Orthodox Church &amp; National Shrine", "Role": "Developer, team of three", "When": "December 2021 – February 2023", "Where": "New York, USA", "Built with": "Flutter"}),
  ("telemedicine", "Telemedicine Platform", "Two apps, one for patients and one for clinicians, on one shared backend and design system.",
   ["Designed and shipped both apps end to end.",
    "Built HD video consultations, digital prescriptions and lab-result delivery with third-party SDKs and real-time streams.",
@@ -212,8 +212,9 @@ def a_cosplay():
     s += circ(622, 640, 74, "#4a0d3c", 'opacity=".3"') + circ(614, 628, 74, "#fff") + path("M614 668 C560 630 566 590 592 590 Q608 590 614 606 Q620 590 636 590 C662 590 668 630 614 668Z", "#ef3f73")
     return "#e8447f", s + star(150, 640, 46, "#ffcf4d") + star(215, 712, 24, "#fff") + star(400, 90, 34, "#fff")
 ART = dict(zip([p[0] for p in P], [a_flutter, a_shrine, a_tele, a_pay, a_vegan, a_strapt, a_sound, a_fin, a_naija, a_sentry, a_give, a_msc, a_cosplay]))
-# Projects shown on the site, in this order; add a slug here to bring one back.
-SHOW = ["flutter", "sentry", "soundscape", "st-nicholas", "co-splay", "vegan-kind", "strapt", "giveaway", "msc"]
+# Home page sections, newest first in each; add a slug here to bring a project back.
+GROUPS = [("Professional", ["co-splay", "vegan-kind", "st-nicholas", "strapt"]), ("Backend", ["giveaway"]), ("Projects", ["soundscape", "sentry", "flutter"])]
+SHOW = [k for _, g in GROUPS for k in g] + ["msc"]  # the MSc page is linked from About, not the home page
 P = [p for k in SHOW for p in P if p[0] == k]
 ART = {k: v for k, v in ART.items() if k in SHOW}
 
@@ -283,8 +284,10 @@ for slug, fn in ART.items():
     bg, body = fn()
     (ROOT/f"art/{slug}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">{rect(-2400, 0, 5600, 800, bg)}{body}</svg>')
 
-tiles = "\n".join(f'<li><a href="work/{s}.html"><div class="pic"><img src="{tile(s)}" alt="" width="800" height="800"></div><h2>{escape(t)}</h2></a></li>' for s, t, *_ in P)
-page("index.html", "Hameed Habeeblahi, Flutter Engineer", "Flutter engineer and Flutter framework contributor. Selected mobile work.", "dark", "Work", f'<h1 class="skip">Selected work by Hameed Habeeblahi, Flutter engineer</h1>\n<ul class="grid">\n{tiles}\n</ul>')
+def tiles(g):
+    return "\n".join(f'<li><a href="work/{s}.html"><div class="pic"><img src="{tile(s)}" alt="" width="800" height="800"></div><div><h3>{escape(t)}</h3>{f"<p>{escape(l)}</p>" if len(g) == 1 else ""}</div></a></li>' for s, t, l, *_ in P if s in g)
+def group(n, g): return f'<section class="group"><h2>{n}</h2><ul class="grid{" solo" if len(g) == 1 else ""}">{tiles(g)}</ul></section>'
+page("index.html", "Hameed Habeeblahi, Flutter Engineer", "Flutter engineer and Flutter framework contributor. Selected mobile work.", "dark", "Work", f'<h1 class="skip">Selected work by Hameed Habeeblahi, Flutter engineer</h1>\n{group(*GROUPS[0])}<div class="pair">{group(*GROUPS[1])}{group(*GROUPS[2])}</div>')
 
 for i, (s, t, lede, pts, facts) in enumerate(P):
     a, b = P[i-1], P[(i+1) % len(P)]
@@ -294,18 +297,22 @@ for i, (s, t, lede, pts, facts) in enumerate(P):
 <article class="case"><h1>{escape(t)}</h1><p class="lede">{lede}</p><div class="cols"><ul>{lis}</ul><dl>{dl}</dl></div></article>{gallery(s)}
 <nav class="next" aria-label="More work"><a href="{a[0]}.html">← {escape(a[1])}</a><a href="{b[0]}.html">{escape(b[1])} →</a></nav>''', "../")
 
-WORK = [("Mobile", "iOS and Android apps in Flutter, from the first screen to the App Store and Google Play. I also work in native Android with Kotlin."),
- ("Backend", "Java and Spring Boot services with PostgreSQL, including login, security and the APIs that apps rely on."),
- ("Web", "Customer websites, admin dashboards and social platforms in Next.js, React and Flutter Web."),
- ("Kiosks", "Touch-screen apps for public places, including donation kiosks and vending machines."),
- ("Cloud", "Firebase, Docker and AWS, with automated testing and releases.")]
+WORK = [("Mobile", "iOS and Android apps in Flutter, from the first screen to App Store and Google Play release. I also work in native Android with Kotlin, and handle platform-specific integrations where an app needs them."),
+ ("Backend", "Java and Spring Boot services with PostgreSQL, including authentication, security, and the APIs that apps depend on. I design the API contract as well as implement it."),
+ ("Web", "Customer-facing websites and admin dashboards in Flutter Web, and web apps in Next.js where that’s the better fit."),
+ ("Kiosks", "Touch-screen applications for public spaces, including donation kiosks and vending machines. These are built for reliability in the field: unattended operation, connection monitoring, and physical hardware integration."),
+ ("Cloud", "Firebase, Docker, and AWS, with automated testing and release pipelines. I set up CI/CD so deploys are repeatable rather than manual."),
+ ("Open source", "Contributions to the Flutter framework, Flutter’s official packages, and Sentry’s Dart and Flutter SDK.")]
 def rows(x): return "".join(f"<h3>{a}</h3><p>{b}</p>" for a, b in x)
 page("about.html", "About, Hameed Habeeblahi", "Mobile and backend software engineer based in Luton, UK, building Flutter apps and Java (Spring Boot) services.", "light", "About", f'''<div class="intro"><div><p>Mobile and Backend Software Engineer</p><h1>Hameed Habeeblahi</h1></div><img src="portrait.jpg" alt="Portrait of Hameed Habeeblahi" width="560" height="560"></div>
-<div class="about">
-<h2>I’m a mobile and backend software engineer building Flutter apps and Java (Spring Boot) services.</h2>
-<p>I have 5 years of experience, and I own features from API design to app store release. I have shipped apps across telemedicine, payments and marketplace products, often as the only mobile engineer.</p>
-<p>I’m also an active contributor to Flutter: <a href="{PRS}">five of my pull requests</a> are merged into Flutter (four into the framework, <a href="https://github.com/flutter/packages/pull/12967">one</a> into flutter/packages), and <a href="https://github.com/getsentry/sentry-dart/pull/4035">one</a> into Sentry’s Dart and Flutter SDK.</p>
-<p>I live in Luton, 25 minutes from London by train, and I’m available now for permanent roles. I’m also open to relocating to Greater Manchester for the right role.</p>
-<section><p>My work generally falls into these areas:</p>{rows(WORK)}</section>
+<div class="about"><div>
+<p>About</p>
+<h2>I build software that ships: mobile, web, and backend.</h2>
+<p>I’ve been doing this for five years now, and I’ve worked across fintech, marketplaces, and plenty of other things besides. A lot of that time I’ve been the only mobile engineer on the team, which meant owning the whole thing: API design, the Flutter apps for iOS and Android, and getting them through the App Store and Google Play. I also build web apps in Next.js (<a href="work/co-splay.html" style="white-space:nowrap">Co-Splay</a> is one of them) and backend services in Java with Spring Boot. Whatever the product needs, I’ll own it from first commit to live users.</p>
+<p>I don’t just use Flutter. I help improve it. <a href="{PRS}">Four of my changes</a> are in the Flutter framework itself, <a href="https://github.com/flutter/packages/pull/12967">one</a> is in Flutter’s official packages, and <a href="https://github.com/getsentry/sentry-dart/pull/4035">one</a> is in Sentry’s Dart and Flutter SDK. I genuinely enjoy open source; it’s how I make the tools everyone else relies on a bit better.</p>
+<p><a href="work/msc.html">MSc in Computer Science</a> (Distinction), University of Hertfordshire.</p>
+<p>I’m based in Luton, 25 minutes from London by train. Available now for permanent roles, and happy to relocate to Greater Manchester for the right team.</p>
+<p>At the end of the day, I care about one thing: shipping things that work, at the scale they need to work.</p></div>
+<section><p>My work falls into six areas:</p>{rows(WORK)}</section>
 </div>''')
 print("built", len(P) + 2, "pages")
