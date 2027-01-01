@@ -1,5 +1,5 @@
 """Rebuilds every page of devhameed.com: python3 build.py"""
-import math
+import re, math
 from html import escape
 from pathlib import Path
 ROOT = Path(__file__).parent
@@ -312,4 +312,14 @@ page("about.html", "About, Hameed Habeeblahi", "Mobile and backend software engi
 <p>Always open to new opportunities and interesting projects.</p></div>
 <section><p>My work falls into six areas:</p>{rows(WORK)}</section>
 </div>''')
+# Clean addresses: GitHub Pages serves /about for about.html, so links leave out ".html".
+def clean(m):
+    u = m[1]
+    if u.startswith("http") and not u.startswith("https://devhameed.com/"): return m[0]
+    u = u.removesuffix(".html")
+    if u == "index": u = "./"
+    if u == "../index": u = "../"
+    return f'href="{u}"'
+for f in [*ROOT.glob("*.html"), *ROOT.glob("work/*.html")]:
+    f.write_text(re.sub(r'href="([^"]*\.html)"', clean, f.read_text()))
 print("built", len(P) + 2, "pages")
