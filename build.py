@@ -75,7 +75,7 @@ P = [
    "Tested it on three public datasets: crossing the blood-brain barrier, blocking the BACE-1 enzyme, and dissolving in water.",
    "Compared it with a classic random forest model. The tuned model came out slightly ahead on the first, and the random forest stayed ahead on the other two.",
    "Built a demo where anyone can enter a molecule and get a prediction."],
-  {"Where": "University of Hertfordshire, UK", "When": "2024 – 2025", "Built with": "Python, PyTorch, LoRA and QLoRA, RDKit", "See it": f'<a href="https://huggingface.co/spaces/Gbolahan507/chemistry-peft-fyp-demo">Try the demo</a><br><a href="{GH}/chemistry-peft-fyp">Code on GitHub</a>'}),
+  {"Where": "University of Hertfordshire, UK", "Built with": "Python, PyTorch, LoRA and QLoRA, RDKit", "See it": f'<a href="https://huggingface.co/spaces/Gbolahan507/chemistry-peft-fyp-demo">Try the demo</a><br><a href="{GH}/chemistry-peft-fyp">Code on GitHub</a>'}),
 ]
 
 # ---------- original artwork ----------
@@ -282,7 +282,7 @@ page("about.html", "About, Gbolahan Hameed", "Flutter engineer based in Luton, U
 <p>I’m available now for Flutter, mobile and cross-platform roles in London and the South East, permanent or contract. I’m also open to relocating to Greater Manchester for the right role.</p>
 <section><h2>Experience</h2>{rows(JOBS)}</section>
 <section><h2>Skills</h2>{rows(STACK)}</section>
-<section><h2>Education</h2>{rows([("University of Hertfordshire", "MSc Computer Science, 2025"), ("Federal University of Technology, Akure", "BSc (Hons) Industrial Chemistry, 2021")])}</section>
+<section><h2>Education</h2>{rows([("University of Hertfordshire", "MSc Computer Science"), ("Federal University of Technology, Akure", "BSc (Hons) Industrial Chemistry")])}</section>
 <section><h2>Contact</h2><p>Email is fastest: <a href="mailto:{MAIL}">{MAIL}</a></p><p>Phone: <a href="tel:+447776574776">07776 574776</a></p><p>Based in Luton, 25 minutes from London St Pancras.</p></section>
 </div>''')
 print("built", len(P) + 2, "pages")
