@@ -280,8 +280,8 @@ page("about.html", "About, Gbolahan Hameed", "Mobile and backend software engine
 <div class="about">
 <h2>I’m a mobile and backend software engineer building Flutter apps and Java (Spring Boot) services.</h2>
 <p>I have 5 years of experience, and I own features from API design to app store release. I have shipped apps across telemedicine, payments and marketplace products, often as the only mobile engineer.</p>
-<p>I’m also an active contributor to Flutter: <a href="{PRS}">four of my pull requests</a> are merged into the framework, and <a href="https://github.com/getsentry/sentry-dart/pull/4035">one</a> into Sentry’s Dart and Flutter SDK.</p>
-<p>I live in Luton, 25 minutes from London by train, and I’m available now for permanent or contract roles. I’m also open to relocating to Greater Manchester for the right role.</p>
+<p>I’m also an active contributor to Flutter: <a href="{PRS}">five of my pull requests</a> are merged into Flutter (four into the framework, <a href="https://github.com/flutter/packages/pull/12967">one</a> into flutter/packages), and <a href="https://github.com/getsentry/sentry-dart/pull/4035">one</a> into Sentry’s Dart and Flutter SDK.</p>
+<p>I live in Luton, 25 minutes from London by train, and I’m available now for permanent roles. I’m also open to relocating to Greater Manchester for the right role.</p>
 <section><p>My work generally falls into these areas:</p>{rows(WORK)}</section>
 </div>''')
 print("built", len(P) + 2, "pages")
