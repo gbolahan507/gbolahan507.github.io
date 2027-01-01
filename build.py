@@ -270,19 +270,18 @@ for i, (s, t, lede, pts, facts) in enumerate(P):
 <article class="case"><h1>{escape(t)}</h1><p class="lede">{lede}</p><div class="cols"><ul>{lis}</ul><dl>{dl}</dl></div></article>{gallery(s)}
 <nav class="next" aria-label="More work"><a href="{a[0]}.html">← {escape(a[1])}</a><a href="{b[0]}.html">{escape(b[1])} →</a></nav>''', "../")
 
-JOBS = [("Imani Health and Technology", "Mobile Developer (Contract), May 2025 – Feb 2026"), ("Courage Intercession", "Flutter Developer (Concurrent Contract), Mar 2024 – present. Shared design system and performance."),
- ("Abs Real Digital Services", "Mobile Developer (Contract), Mar 2024 – Apr 2025"), ("The Vegan Kind", "Senior Mobile Developer, Jan 2023 – Feb 2024"), ("Strapt Vending", "Mobile Developer, Dec 2021 – Dec 2022"), ("Scottish Tech Army", "Android Engineer (Volunteer), Feb 2026 – present")]
-STACK = [("Core", "Flutter (iOS, Android, Web), Dart, platform channels and native SDK integration"), ("Architecture", "Clean Architecture, MVVM, SOLID, Riverpod, Provider, BLoC, dependency injection"), ("Testing and performance", "Unit, widget and integration tests, code review, DevTools profiling, jank and memory-leak tracing"),
- ("Backend", "REST APIs, Firebase (Auth, Firestore, Cloud Functions, FCM), real-time streams, offline-first caching"), ("Native", "Android with Kotlin and Java"), ("Delivery", "GitHub Actions, Codemagic, App Store and Google Play releases, Agile/Scrum"), ("Also", "Go, Spring Boot, Terraform, Sentry")]
+WORK = [("Mobile", "iOS and Android apps in Flutter, from the first screen to the App Store and Google Play. I also work in native Android with Kotlin."),
+ ("Backend", "Java and Spring Boot services with PostgreSQL, including login, security and the APIs that apps rely on."),
+ ("Web", "Customer websites and admin dashboards in Flutter Web."),
+ ("Kiosks", "Touch-screen apps for public places, including donation kiosks and vending machines."),
+ ("Cloud", "Firebase, Docker and AWS, with automated testing and releases.")]
 def rows(x): return "".join(f"<h3>{a}</h3><p>{b}</p>" for a, b in x)
-page("about.html", "About, Gbolahan Hameed", "Flutter engineer based in Luton, UK. Nearly five years shipping to the App Store and Google Play.", "light", "About", f'''<div class="intro"><div><p>Flutter Engineer, Flutter Framework Contributor</p><h1>Gbolahan Hameed</h1></div><img src="portrait.jpg" alt="Portrait of Gbolahan Hameed" width="560" height="560"></div>
+page("about.html", "About, Gbolahan Hameed", "Mobile and backend software engineer based in Luton, UK, building Flutter apps and Java (Spring Boot) services.", "light", "About", f'''<div class="intro"><div><p>Mobile and Backend Software Engineer</p><h1>Gbolahan Hameed</h1></div><img src="portrait.jpg" alt="Portrait of Gbolahan Hameed" width="560" height="560"></div>
 <div class="about">
-<p>I build production mobile apps in Flutter and Dart, and I work on the framework itself: <a href="{PRS}">four of my pull requests</a> are merged into flutter/flutter, and <a href="https://github.com/getsentry/sentry-dart/pull/4035">one</a> into Sentry’s Dart and Flutter SDK.</p>
-<p>I have spent nearly five years shipping to the App Store and Google Play, across telemedicine, payments and marketplace products. I am often the only mobile engineer, taking apps from architecture through to release.</p>
-<p>I’m available now for Flutter, mobile and cross-platform roles in London and the South East, permanent or contract. I’m also open to relocating to Greater Manchester for the right role.</p>
-<section><h2>Experience</h2>{rows(JOBS)}</section>
-<section><h2>Skills</h2>{rows(STACK)}</section>
-<section><h2>Education</h2>{rows([("University of Hertfordshire", "MSc Computer Science"), ("Federal University of Technology, Akure", "BSc (Hons) Industrial Chemistry")])}</section>
-<section><h2>Contact</h2><p>Email is fastest: <a href="mailto:{MAIL}">{MAIL}</a></p><p>Phone: <a href="tel:+447776574776">07776 574776</a></p><p>Based in Luton, 25 minutes from London St Pancras.</p></section>
+<h2>I’m a mobile and backend software engineer building Flutter apps and Java (Spring Boot) services.</h2>
+<p>I have 4 years of experience, and I own features from API design to app store release. I have shipped apps across telemedicine, payments and marketplace products, often as the only mobile engineer.</p>
+<p>I’m also an active contributor to Flutter: <a href="{PRS}">four of my pull requests</a> are merged into the framework, and <a href="https://github.com/getsentry/sentry-dart/pull/4035">one</a> into Sentry’s Dart and Flutter SDK.</p>
+<p>I live in Luton, 25 minutes from London by train, and I’m available now for permanent or contract roles. I’m also open to relocating to Greater Manchester for the right role.</p>
+<section><p>My work generally falls into these areas:</p>{rows(WORK)}</section>
 </div>''')
 print("built", len(P) + 2, "pages")
